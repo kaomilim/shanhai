@@ -176,7 +176,8 @@ function L(){var a=document.documentElement.getAttribute('data-lang');return a==
 function t(k,v){var s=W[k][L()],x;if(v)for(x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
 function en(){return L()==='en';}
 function nz(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s'’\-.,·]+/g,'');}
-var day=dayIndex(Date.now());if(day<0)day=0;
+function botdToday(ms){var n=new Date(ms-5*3600e3);return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-EPOCH_MS)/864e5);}
+var day=botdToday(Date.now());if(day<0)day=0;
 var ans=BY[beastFor(IDS,day)];
 var clues=[];if(ans.v)clues.push({v:ans.v});
 ans.c.forEach(function(l){clues.push({zh:l[0],en:l[1]});});
